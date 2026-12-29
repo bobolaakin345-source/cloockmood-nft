@@ -23,6 +23,7 @@ contract FlipMoodTest is Test {
     }
 
     function testStrangerCannotFlipMood() public {
+        assertEq(nft.ownerOf(0), user);
         vm.prank(makeAddr("stranger"));
         vm.expectRevert();
         nft.flipMood(0);
